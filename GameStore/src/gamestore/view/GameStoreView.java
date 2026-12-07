@@ -64,7 +64,6 @@ public class GameStoreView extends JFrame {
     // Display
     private final GameTableModel tableModel = new GameTableModel();
     private final JTable table = new JTable(tableModel);
-    private final JLabel lblStatus = new JLabel(" ");
 
     /** Builds the window and lays out all components. */
     public GameStoreView() {
@@ -72,10 +71,8 @@ public class GameStoreView extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        add(buildHeader(), BorderLayout.NORTH);
         add(buildFormPanel(), BorderLayout.WEST);
         add(buildTablePanel(), BorderLayout.CENTER);
-        add(buildStatusBar(), BorderLayout.SOUTH);
 
         cmbPlatform.addActionListener(e -> updatePlatformFields());
         updatePlatformFields();
@@ -89,19 +86,6 @@ public class GameStoreView extends JFrame {
     // Layout helpers
     // ------------------------------------------------------------------
 
-    private JPanel buildHeader() {
-        JPanel header = new JPanel(new BorderLayout());
-        header.setBackground(HEADER_BG);
-        header.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 16));
-        JLabel title = new JLabel("INDIE GAME STOREFRONT & LIBRARY");
-        title.setForeground(Color.WHITE);
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 20f));
-        JLabel sub = new JLabel("Browse, add, update and remove games");
-        sub.setForeground(new Color(200, 190, 235));
-        header.add(title, BorderLayout.NORTH);
-        header.add(sub, BorderLayout.SOUTH);
-        return header;
-    }
 
     private JPanel buildFormPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
@@ -177,12 +161,6 @@ public class GameStoreView extends JFrame {
         return scroll;
     }
 
-    private JPanel buildStatusBar() {
-        JPanel bar = new JPanel(new BorderLayout());
-        bar.setBorder(BorderFactory.createEmptyBorder(4, 14, 8, 14));
-        bar.add(lblStatus, BorderLayout.WEST);
-        return bar;
-    }
 
     /** Enables the RAM field for PC games and the console box for console games. */
     private void updatePlatformFields() {
@@ -305,10 +283,4 @@ public class GameStoreView extends JFrame {
         txtTitle.requestFocusInWindow();
     }
 
-    /**
-     * Shows a message in the status bar.
-     *
-     * @param text the text to display
-     */
-    public void setStatus(String text) { lblStatus.setText(text); }
 }
