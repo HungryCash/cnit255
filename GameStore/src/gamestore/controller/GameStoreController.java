@@ -20,6 +20,7 @@ public class GameStoreController {
 
     private final GameRepository repo;
     private final GameStoreView view;
+    private final GameRepository delRepo; //for handling deleted games?
 
     /**
      * Connects the model and view, registers listeners and loads the table.
@@ -61,7 +62,7 @@ public class GameStoreController {
             repo.create(game);
             refreshView();
             view.clearForm();
-            view.setStatus("Added \"" + game.getTitle() + "\". " + libraryStats());
+            
         } catch (Exception ex) {
             showProblem(ex);
         }
@@ -78,7 +79,6 @@ public class GameStoreController {
             repo.update(updated);
             refreshView();
             view.clearForm();
-            view.setStatus("Updated \"" + updated.getTitle() + "\". " + libraryStats());
         } catch (Exception ex) {
             showProblem(ex);
         }
@@ -98,7 +98,6 @@ public class GameStoreController {
                 repo.delete(selected.getId());
                 refreshView();
                 view.clearForm();
-                view.setStatus("Deleted \"" + selected.getTitle() + "\". " + libraryStats());
             }
         } catch (Exception ex) {
             showProblem(ex);
@@ -110,7 +109,6 @@ public class GameStoreController {
         try {
             repo.loadFromDatabase();
             refreshView();
-            view.setStatus("Reloaded from database. " + libraryStats());
         } catch (Exception ex) {
             showProblem(ex);
         }
@@ -172,7 +170,6 @@ public class GameStoreController {
     private void refreshView() {
         List<GameTitle> games = repo.findAll();
         view.setGames(games);
-        view.setStatus(libraryStats());
     }
 
     /** Builds the status-bar summary using each game's polymorphic final price. */
