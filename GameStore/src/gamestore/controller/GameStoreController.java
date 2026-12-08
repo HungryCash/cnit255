@@ -20,7 +20,7 @@ public class GameStoreController {
 
     private final GameRepository repo;
     private final GameStoreView view;
-    private final GameRepository delRepo; //for handling deleted games?
+    //for handling deleted games?
 
     /**
      * Connects the model and view, registers listeners and loads the table.
