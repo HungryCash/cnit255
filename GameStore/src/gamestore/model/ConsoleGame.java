@@ -1,8 +1,7 @@
 package gamestore.model;
 
 /**
- * A game sold for a home console. Console releases carry a flat digital
- * platform licence fee on top of the retail price (free titles stay free).
+ * Games sold for consoles. 
  */
 public class ConsoleGame extends GameTitle {
 
@@ -13,11 +12,6 @@ public class ConsoleGame extends GameTitle {
 
     /**
      * Creates a new, unsaved console game with default developer/genre.
-     *
-     * @param title       the title
-     * @param retailPrice the list price
-     * @param multiplayer whether multiplayer is supported
-     * @param consoleName the target console (must not be blank)
      */
     public ConsoleGame(String title, double retailPrice, boolean multiplayer, String consoleName) {
         super(title, retailPrice, multiplayer);
@@ -26,15 +20,6 @@ public class ConsoleGame extends GameTitle {
 
     /**
      * Full constructor used when loading from the database or from the form.
-     *
-     * @param id          database id (0 for new)
-     * @param title       the title
-     * @param developer   the developer
-     * @param genre       the genre
-     * @param retailPrice the list price
-     * @param multiplayer whether multiplayer is supported
-     * @param owned       whether the game is in the library
-     * @param consoleName the target console
      */
     public ConsoleGame(int id, String title, String developer, String genre, double retailPrice,
                        boolean multiplayer, boolean owned, String consoleName) {
@@ -42,17 +27,14 @@ public class ConsoleGame extends GameTitle {
         setConsoleName(consoleName);
     }
 
-    /** @return the target console name */
+    /** Return the target console name */
     public String getConsoleName() { return consoleName; }
 
     /**
      * Sets the console name.
-     *
-     * @param consoleName the console; must not be null or blank
-     * @throws IllegalArgumentException if blank
      */
     public final void setConsoleName(String consoleName) {
-        if (consoleName == null || consoleName.trim().isEmpty()) {
+        if (consoleName == null || consoleName.trim().isEmpty()) {  // Makes sure that the user sets the consoleNaeme field. 
             throw new IllegalArgumentException("Please choose a console.");
         }
         this.consoleName = consoleName.trim();
@@ -69,8 +51,7 @@ public class ConsoleGame extends GameTitle {
 
     /**
      * Console games add a flat licence fee (unless the game is free).
-     *
-     * @return the price including the licence fee
+     * Returns the game price with the fee. 
      */
     @Override
     public double calculateFinalPrice() {

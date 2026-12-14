@@ -7,7 +7,7 @@ import javax.swing.table.AbstractTableModel;
 
 /**
  * Supplies the game list to the JTable: columns, row count, cell values and
- * column types. Cells are read-only; editing happens through the form.
+ * column types.
  */
 public class GameTableModel extends AbstractTableModel {
 
@@ -17,8 +17,6 @@ public class GameTableModel extends AbstractTableModel {
 
     /**
      * Replaces the rows and redraws the table.
-     *
-     * @param games the games to display
      */
     public void setGames(List<GameTitle> games) {
         data = new ArrayList<>(games);
@@ -27,9 +25,6 @@ public class GameTableModel extends AbstractTableModel {
 
     /**
      * Returns the game shown in a model row.
-     *
-     * @param row the model row index
-     * @return the game, or null if the index is out of range
      */
     public GameTitle getGameAt(int row) {
         return (row < 0 || row >= data.size()) ? null : data.get(row);
@@ -75,5 +70,5 @@ public class GameTableModel extends AbstractTableModel {
     }
 
     @Override
-    public boolean isCellEditable(int rowIndex, int columnIndex) { return false; }
+    public boolean isCellEditable(int rowIndex, int columnIndex) { return false; } // This makes the table cells noneditable for the user. 
 }

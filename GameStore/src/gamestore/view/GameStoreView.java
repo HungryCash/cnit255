@@ -28,9 +28,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 
 /**
  * The View: the main Swing window of the Indie Game Digital Storefront and
- * Library. It only displays data and captures user input. It contains no SQL
- * and no business logic; the Controller registers listeners and reads the
- * form values through the getter methods.
+ * Library. 
  */
 public class GameStoreView extends JFrame {
 
@@ -82,11 +80,8 @@ public class GameStoreView extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    // ------------------------------------------------------------------
+
     // Layout helpers
-    // ------------------------------------------------------------------
-
-
     private JPanel buildFormPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBorder(BorderFactory.createCompoundBorder(
@@ -169,65 +164,60 @@ public class GameStoreView extends JFrame {
         cmbConsole.setEnabled(!pc);
     }
 
-    // ------------------------------------------------------------------
-    // Listener registration (the Controller attaches its handlers here)
-    // ------------------------------------------------------------------
 
-    /** @param l listener for the Add button */
+    // Listener registration (the Controller attaches its handlers here)
+   
+   
     public void addAddListener(ActionListener l) { btnAdd.addActionListener(l); }
 
-    /** @param l listener for the Update button */
+  
     public void addUpdateListener(ActionListener l) { btnUpdate.addActionListener(l); }
 
-    /** @param l listener for the Delete button */
+   
     public void addDeleteListener(ActionListener l) { btnDelete.addActionListener(l); }
 
-    /** @param l listener for the Clear button */
+   
     public void addClearListener(ActionListener l) { btnClear.addActionListener(l); }
 
-    /** @param l listener for the Refresh button */
+   
     public void addRefreshListener(ActionListener l) { btnRefresh.addActionListener(l); }
 
-    /** @param l listener notified when the selected table row changes */
+    
     public void addSelectionListener(ListSelectionListener l) {
         table.getSelectionModel().addListSelectionListener(l);
     }
 
-    // ------------------------------------------------------------------
+    
     // Getters that capture the user's input (raw text, no validation here)
-    // ------------------------------------------------------------------
-
-    /** @return the title text field contents */
+   
     public String getTitleInput() { return txtTitle.getText(); }
 
-    /** @return the developer text field contents */
+    
     public String getDeveloperInput() { return txtDeveloper.getText(); }
 
-    /** @return the selected genre */
+   
     public String getGenreInput() { return (String) cmbGenre.getSelectedItem(); }
 
-    /** @return the selected platform ("PC" or "Console") */
+    
     public String getPlatformInput() { return (String) cmbPlatform.getSelectedItem(); }
 
-    /** @return the minimum RAM text */
+    
     public String getMinRamInput() { return txtMinRam.getText(); }
 
-    /** @return the selected console name */
+   
     public String getConsoleInput() { return (String) cmbConsole.getSelectedItem(); }
 
-    /** @return the price text */
+    
     public String getPriceInput() { return txtPrice.getText(); }
 
-    /** @return true if the multiplayer box is ticked */
+    
     public boolean isMultiplayerSelected() { return chkMultiplayer.isSelected(); }
 
-    /** @return true if the owned box is ticked */
+   
     public boolean isOwnedSelected() { return chkOwned.isSelected(); }
 
     /**
-     * Returns the game in the selected table row.
-     *
-     * @return the selected game, or null if no row is selected
+     * Returns the game in the selected table row
      */
     public GameTitle getSelectedGame() {
         int viewRow = table.getSelectedRow();
@@ -237,21 +227,14 @@ public class GameStoreView extends JFrame {
         return tableModel.getGameAt(table.convertRowIndexToModel(viewRow));
     }
 
-    // ------------------------------------------------------------------
+ 
     // Display updates requested by the Controller
-    // ------------------------------------------------------------------
-
-    /**
-     * Shows a list of games in the table.
-     *
-     * @param games the games to display
-     */
+    
+    // Shows a list of games in the table.
     public void setGames(List<GameTitle> games) { tableModel.setGames(games); }
 
     /**
      * Copies a game's values into the input form.
-     *
-     * @param g the game to show
      */
     public void showGame(GameTitle g) {
         txtTitle.setText(g.getTitle());

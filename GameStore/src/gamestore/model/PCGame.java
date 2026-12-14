@@ -6,18 +6,13 @@ package gamestore.model;
  */
 public class PCGame extends GameTitle {
 
-    /** Discount rate applied to PC games (10%). */
-    public static final double DIRECT_SALE_DISCOUNT = 0.10;
+   
+    public static final double DIRECT_SALE_DISCOUNT = 0.10; // This is the discount rate. 
 
     private int minRamGb;
 
     /**
-     * Creates a new, unsaved PC game with default developer/genre.
-     *
-     * @param title       the title
-     * @param retailPrice the list price
-     * @param multiplayer whether multiplayer is supported
-     * @param minRamGb    minimum RAM in gigabytes (must be positive)
+     * Creates a new, unsaved PC game with default developer and genre.
      */
     public PCGame(String title, double retailPrice, boolean multiplayer, int minRamGb) {
         super(title, retailPrice, multiplayer);
@@ -26,15 +21,6 @@ public class PCGame extends GameTitle {
 
     /**
      * Full constructor used when loading from the database or from the form.
-     *
-     * @param id          database id (0 for new)
-     * @param title       the title
-     * @param developer   the developer
-     * @param genre       the genre
-     * @param retailPrice the list price
-     * @param multiplayer whether multiplayer is supported
-     * @param owned       whether the game is in the library
-     * @param minRamGb    minimum RAM in gigabytes
      */
     public PCGame(int id, String title, String developer, String genre, double retailPrice,
                   boolean multiplayer, boolean owned, int minRamGb) {
@@ -42,18 +28,15 @@ public class PCGame extends GameTitle {
         setMinRamGb(minRamGb);
     }
 
-    /** @return the minimum RAM requirement in GB */
+    /** Returns the minimum RAM requirement in GB */
     public int getMinRamGb() { return minRamGb; }
 
     /**
      * Sets the minimum RAM requirement.
-     *
-     * @param minRamGb RAM in GB, between 1 and 128
-     * @throws IllegalArgumentException if outside the allowed range
      */
     public final void setMinRamGb(int minRamGb) {
         if (minRamGb < 1 || minRamGb > 128) {
-            throw new IllegalArgumentException("Minimum RAM must be between 1 and 128 GB.");
+            throw new IllegalArgumentException("Minimum RAM must be between 1 and 128 GB."); // Throws IllegalArgumentException if the amount of RAM is outside the limit. 
         }
         this.minRamGb = minRamGb;
     }
@@ -68,9 +51,7 @@ public class PCGame extends GameTitle {
     public String getPlatformDetail() { return "Min " + minRamGb + " GB RAM"; }
 
     /**
-     * PC games get a 10% direct-sale discount.
-     *
-     * @return the discounted price
+     * Returns the discounted price. 
      */
     @Override
     public double calculateFinalPrice() {

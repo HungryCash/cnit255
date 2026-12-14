@@ -10,23 +10,16 @@ import java.util.List;
 import javax.swing.JOptionPane;
 
 /**
- * The Controller: the only class that knows both the Model and the View.
- * It listens to the View's buttons, validates the input, builds the correct
- * Model object (PCGame or ConsoleGame), calls the repository, and then tells
- * the View to refresh. Errors are shown with user-friendly dialogs so the
- * AWT event thread never crashes.
+ * The Controller: is the only class that knows both the Model and the View. 
  */
 public class GameStoreController {
 
     private final GameRepository repo;
     private final GameStoreView view;
-    //for handling deleted games?
+    
 
     /**
-     * Connects the model and view, registers listeners and loads the table.
-     *
-     * @param repo the repository (Model)
-     * @param view the Swing window (View)
+     * Connects the model and view.
      */
     public GameStoreController(GameRepository repo, GameStoreView view) {
         this.repo = repo;
@@ -51,11 +44,11 @@ public class GameStoreController {
         });
     }
 
-    // ------------------------------------------------------------------
-    // CRUD handlers
-    // ------------------------------------------------------------------
+   
+    // CRUD (Create, Read, Update, Delete handlers
+    
 
-    /** CREATE: validates the form, inserts a new game, refreshes the table. */
+    /** Create method: validates the form of user input, inserts a new game, and refreshes the table. */
     private void handleAdd() {
         try {
             GameTitle game = buildGameFromForm(0);
@@ -84,7 +77,7 @@ public class GameStoreController {
         }
     }
 
-    /** DELETE: removes the selected game after the user confirms. */
+    /** Delete method: removes the selected game after the user confirms. */
     private void handleDelete() {
         try {
             GameTitle selected = view.getSelectedGame();
@@ -104,7 +97,7 @@ public class GameStoreController {
         }
     }
 
-    /** READ: reloads everything from the database. */
+    /** Read method: reloads everything from the database. */
     private void handleRefresh() {
         try {
             repo.loadFromDatabase();
@@ -114,21 +107,16 @@ public class GameStoreController {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Helpers
-    // ------------------------------------------------------------------
+   
+    // Helper methods
 
     /**
      * Validates the form and builds a PCGame or ConsoleGame from it.
-     *
-     * @param id the id to give the object (0 for a new game)
-     * @return the constructed game
-     * @throws NumberFormatException    if price or RAM is not a number
-     * @throws IllegalArgumentException if a value fails model validation
      */
     private GameTitle buildGameFromForm(int id) {
         String title = view.getTitleInput().trim();
         String developer = view.getDeveloperInput().trim();
+        // The following if statements confirm that the game input fields are properly filled out. 
         if (title.isEmpty()) {
             throw new IllegalArgumentException("Game title cannot be empty.");
         }
@@ -152,7 +140,7 @@ public class GameStoreController {
 
     private double parseDouble(String text, String field) {
         try {
-            return Double.parseDouble(text.trim());
+            return Double.parseDouble(text.trim()); // Trimming user input is always a good practice as it stops attackers from inputing malicious text. 
         } catch (NumberFormatException e) {
             throw new NumberFormatException(field + " must be a number, for example 14.99.");
         }
@@ -187,7 +175,7 @@ public class GameStoreController {
                 games.size(), owned, libraryValue);
     }
 
-    /** Shows a friendly dialog for any problem; never lets it reach the EDT. */
+    /** Shows a friendly dialog for any problem */
     private void showProblem(Exception ex) {
         String title;
         String message = ex.getMessage();

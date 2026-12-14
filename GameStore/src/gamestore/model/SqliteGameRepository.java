@@ -15,7 +15,7 @@ import java.util.ArrayList;
  */
 public class SqliteGameRepository implements GameRepository {
 
-    /** Default database location (a file next to the application). */
+    /** Default database location */
     public static final String DEFAULT_URL = "jdbc:sqlite:project.db";
 
     private static final String TYPE_PC = "PC";
@@ -31,24 +31,19 @@ public class SqliteGameRepository implements GameRepository {
 
     /**
      * Creates a repository for the given JDBC URL.
-     *
-     * @param url a SQLite JDBC URL such as {@code jdbc:sqlite:project.db}
      */
     public SqliteGameRepository(String url) {
         this.url = url;
     }
 
     /**
-     * Opens a new connection to the database.
-     *
-     * @return an open connection (caller closes it)
-     * @throws SQLException if the driver is missing or the connection fails
+     * Opens a new connection to the database
      */
     private Connection connect() throws SQLException {
         try {
             Class.forName("org.sqlite.JDBC");
         } catch (ClassNotFoundException e) {
-            throw new SQLException("SQLite JDBC driver not found. "
+            throw new SQLException("SQLite JDBC driver not found. " // Throws SQL Exception if the driver is missing or the connection fails.  
                     + "Add lib/sqlite-jdbc-3.41.2.2.jar to the project libraries.", e);
         }
         return DriverManager.getConnection(url);
@@ -57,10 +52,8 @@ public class SqliteGameRepository implements GameRepository {
     /**
      * Creates the table if it is missing, inserts sample games into an empty
      * table, then loads everything into the cache.
-     *
-     * @throws SQLException if setup fails
      */
-    public void initialize() throws SQLException {
+    public void initialize() throws SQLException { // Throws SQL Exception if setup fails. 
         String createTable =
                 "CREATE TABLE IF NOT EXISTS games ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -98,10 +91,8 @@ public class SqliteGameRepository implements GameRepository {
         create(new ConsoleGame(0, "Echoes of Ash", "Lantern Lab", "RPG", 29.99, true, false, "Xbox Series X|S"));
     }
 
-    // ------------------------------------------------------------------
-    // READ
-    // ------------------------------------------------------------------
 
+    // @READ
     @Override
     public void loadFromDatabase() throws SQLException {
         String sql = "SELECT id, game_type, title, developer, genre, price, multiplayer, owned, "
@@ -156,10 +147,7 @@ public class SqliteGameRepository implements GameRepository {
         return null;
     }
 
-    // ------------------------------------------------------------------
-    // CREATE
-    // ------------------------------------------------------------------
-
+    // @CREATE 
     @Override
     public GameTitle create(GameTitle game) throws SQLException {
         String sql = "INSERT INTO games (game_type, title, developer, genre, price, "
@@ -178,10 +166,8 @@ public class SqliteGameRepository implements GameRepository {
         return game;
     }
 
-    // ------------------------------------------------------------------
-    // UPDATE
-    // ------------------------------------------------------------------
-
+ 
+    // @UPDATE
     @Override
     public GameTitle update(GameTitle game) throws SQLException {
         String sql = "UPDATE games SET game_type=?, title=?, developer=?, genre=?, price=?, "
@@ -200,10 +186,8 @@ public class SqliteGameRepository implements GameRepository {
         return game;
     }
 
-    // ------------------------------------------------------------------
-    // DELETE
-    // ------------------------------------------------------------------
-
+   
+    // @DELETE
     @Override
     public void delete(int id) throws SQLException {
         String sql = "DELETE FROM games WHERE id=?";
